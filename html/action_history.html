@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Action History</title>
+    <!-- Dùng style chung và css riêng cho trang history -->
+    <link rel="stylesheet" href="../css/style.css"/>
+    <link rel="stylesheet" href="../css/action_history.css"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-home"></i> IoT Control</h3>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="/html/index.html"><i class="fas fa-home"></i><span>Dashboard</span></a></li>
+            <li><a href="/html/datasensor.html"><i class="fas fa-chart-bar"></i><span>Data Sensor</span></a></li>
+            <li class="active"><a href="/html/action_history.html"><i class="fas fa-history"></i><span>Action History</span></a></li>
+            <li><a href="/html/profile.html"><i class="fas fa-user"></i><span>Profile</span></a></li>
+        </ul>
+    </div>
+
+    <!-- Main -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1>Action History</h1>
+                <p>Lưu lại mọi hành động bật/tắt thiết bị</p>
+            </div>
+        </header>
+
+        <!-- Search / Filter -->
+        <div class="sensor-search-bar">
+            <!-- đổi type="time" -> type="text" để ép 24h, bỏ SA/CH -->
+            <input
+                type="text"
+                id="search-time"
+                class="search-time"
+                inputmode="numeric"
+                placeholder="HH hoặc HH:MM hoặc HH:MM:SS"
+                pattern="^([01]\d|2[0-3])(?::([0-5]\d)(?::([0-5]\d))?)?$"
+                title="HH hoặc HH:MM hoặc HH:MM:SS"
+            />
+
+            <!-- Chia thành: chọn thiết bị + chọn hành động -->
+            <select id="device-type">
+                <option value="">Tất cả thiết bị</option>
+                <option value="light">Đèn</option>
+                <option value="fan">Quạt</option>
+                <option value="air">Điều hòa</option>
+            </select>
+            <select id="action-state">
+                <option value="">Tất cả hành động</option>
+                <option value="on">Bật</option>
+                <option value="off">Tắt</option>
+            </select>
+
+            <button id="search-btn"><i class="fas fa-search"></i> Tìm kiếm</button>
+            <button id="reset-btn" style="background:#6c757d"><i class="fas fa-rotate-left"></i> Reset</button>
+        </div>
+
+        <!-- Table -->
+        <div class="history-table-container">
+            <table class="sensor-table history-table">
+                <thead>
+                    <tr>
+                        <th style="width:80px">ID</th>
+                        <th style="width:260px;text-align:left">Thời gian</th>
+                        <th>Thiết bị</th>
+                        <th>Hành động</th>
+                        <th style="width:160px">Kết quả</th>
+                    </tr>
+                </thead>
+                <tbody id="history-body">
+                    <!-- Render bằng JS -->
+                </tbody>
+            </table>
+
+            <div class="pagination">
+                <button id="prev-page">&lt;</button>
+                <span id="page-info">1/1</span>
+                <button id="next-page">&gt;</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../action_history.js"></script>
+</body>
+</html>

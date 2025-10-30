@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/profile.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-home"></i> IoT Control</h3>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="/html/index.html"><i class="fas fa-home"></i><span>Dashboard</span></a></li>
+            <li><a href="/html/datasensor.html"><i class="fas fa-chart-bar"></i><span>Data Sensor</span></a></li>
+            <li><a href="/html/action_history.html"><i class="fas fa-history"></i><span>Action History</span></a></li>
+            <li class="active"><a href="/html/profile.html"><i class="fas fa-user"></i><span>Profile</span></a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1>Profile</h1>
+                <p>Thông tin cá nhân</p>
+            </div>
+        </header>
+
+        <!-- Profile Card -->
+        <div class="profile-container">
+            <div class="profile-card">
+                <div class="avatar-wrap">
+                    <img
+                        id="profile-avatar"
+                        src="/assets/anh.png"
+                        alt="Ảnh của tôi"
+                        loading="lazy"
+                        onerror="this.closest('.avatar-wrap').classList.add('no-image')"
+                    />
+                </div>
+
+                <div class="info-wrap">
+                    <div class="info-row">
+                        <span class="label">Họ và tên</span>
+                        <span class="value">Nguyễn Tất Thắng</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">MSV</span>
+                        <span class="value">B22DCCN814</span>
+                    </div>
+
+                    <div class="links">
+                        <a class="link-item" href="https://www.figma.com/design/20tEr04zEgBl00zEAEMLep/Untitled?t=fmNpiqoOyXV5WhcM-0" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-figma"></i>
+                            <span>Figma: Thiết kế giao diện</span>
+                        </a>
+
+                        <a class="link-item" href="https://github.com/Thangnt04" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-github"></i>
+                            <span>GitHub: Thangnt04</span>
+                        </a>
+
+                        <a class="link-item" href="https://docs.google.com/document/d/17We3uw7Qa8Cr27xUS0Jjfg-SyXV8BhnM0JjbnSRzJzA/edit?usp=sharing" target="_blank" rel="noopener">
+                            <i class="fa-solid fa-file-lines"></i>
+                            <span>Báo cáo đồ án</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

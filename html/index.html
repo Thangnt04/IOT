@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script defer src="../script.js"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-home"></i> IoT Control</h3>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="active">
+                <a href="/html/index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="/html/datasensor.html">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Data Sensor</span>
+                </a>
+            </li>
+            <li>
+                <a href="/html/action_history.html">
+                    <i class="fas fa-history"></i>
+                    <span>Action History</span>
+                </a>
+            </li>
+            <li>
+                <a href="/html/profile.html">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1>Smart Home Dashboard</h1>
+                <p>IoT Environment Control</p>
+            </div>
+        </header>
+
+        <!-- Environment Cards -->
+        <div class="env-cards">
+            <div class="card temperature">
+                <div class="card-icon">
+                    <i class="fas fa-thermometer-half"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Nhiệt độ</h3>
+                    <div class="value" id="temperature">26°C</div>
+                </div>
+            </div>
+            <div class="card humidity">
+                <div class="card-icon">
+                    <i class="fas fa-tint"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Độ ẩm</h3>
+                    <div class="value" id="humidity">65%</div>
+                </div>
+            </div>
+            <div class="card light">
+                <div class="card-icon">
+                    <i class="fas fa-sun"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Ánh sáng</h3>
+                    <div class="value" id="light">850 lux</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Row: Chart + Control Panel -->
+        <div class="dashboard-row">
+            <!-- Chart Section -->
+            <div class="chart-section">
+                <div class="chart-container">
+                    <h3>Biểu đồ theo dõi môi trường</h3>
+                    <canvas id="environmentChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <h3>Điều khiển thiết bị</h3>
+                <div class="control-grid">
+                    <div class="control-item">
+                        <div class="control-info">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>Đèn LED</span>
+                        </div>
+                        <div class="toggle-switch" data-device="light">
+                            <input type="checkbox" id="light-switch">
+                            <label for="light-switch"></label>
+                        </div>
+                    </div>
+                    <div class="control-item">
+                        <div class="control-info">
+                            <i class="fas fa-fan"></i>
+                            <span>Quạt điện</span>
+                        </div>
+                        <div class="toggle-switch" data-device="fan">
+                            <input type="checkbox" id="fan-switch">
+                            <label for="fan-switch"></label>
+                        </div>
+                    </div>
+                    <div class="control-item">
+                        <div class="control-info">
+                            <i class="fas fa-snowflake"></i>
+                            <span>Điều hòa</span>
+                        </div>
+                        <div class="toggle-switch" data-device="air">
+                            <input type="checkbox" id="air-switch">
+                            <label for="air-switch"></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
